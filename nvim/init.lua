@@ -41,6 +41,11 @@ P.S. You can delete this when you're done too. It's your config now :)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- disable netrw at the very start of your init.lua
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+
 -- Install package manager
 --    https://github.com/folke/lazy.nvim
 --    `:help lazy.nvim.txt` for more info
@@ -108,17 +113,17 @@ require('lazy').setup({
     { 'folke/which-key.nvim',          opts = {} },
     {
         -- Adds git releated signs to the gutter, as well as utilities for managing changes
-        'lewis6991/gitsigns.nvim',
-        opts = {
-            -- See `:help gitsigns.txt`
-            signs = {
-                add = { text = '+' },
-                change = { text = '~' },
-                delete = { text = '_' },
-                topdelete = { text = '‾' },
-                changedelete = { text = '~' },
-            },
-        },
+        -- 'lewis6991/gitsigns.nvim',
+        -- opts = {
+        --     -- See `:help gitsigns.txt`
+        --     signs = {
+        --         add = { text = '+' },
+        --         change = { text = '~' },
+        --         delete = { text = '_' },
+        --         topdelete = { text = '‾' },
+        --         changedelete = { text = '~' },
+        --     },
+        -- },
     },
 
     {
@@ -141,9 +146,10 @@ require('lazy').setup({
         'lukas-reineke/indent-blankline.nvim',
         -- Enable `lukas-reineke/indent-blankline.nvim`
         -- See `:help indent_blankline.txt`
+        main = "ibl",
         opts = {
-            char = '┊',
-            show_trailing_blankline_indent = false,
+            -- char = '┊',
+            --show_trailing_blankline_indent = false,
         },
     },
 
@@ -204,18 +210,18 @@ require('lazy').setup({
     --    to get rid of the warning telling you that there are not plugins in `lua/custom/plugins/`.
     { import = 'custom.plugins' },
 
-    {
-        -- Github Copilot
-        "zbirenbaum/copilot.lua",
-        cmd = "Copilot",
-        event = "InsertEnter",
-        config = function()
-            require("copilot").setup({
-                suggestion = { enabled = false },
-                panel = { enabled = false },
-            })
-        end
-    },
+    --{
+    --    -- Github Copilot
+    --    "zbirenbaum/copilot.lua",
+    --    cmd = "Copilot",
+    --    event = "InsertEnter",
+    --    config = function()
+    --        require("copilot").setup({
+    --            suggestion = { enabled = false },
+    --            panel = { enabled = false },
+    --        })
+    --    end
+    --},
 
     {
         -- Github Copilot
@@ -238,24 +244,36 @@ require('lazy').setup({
         dependencies = { "mfussenegger/nvim-dap" },
     },
     {
-        "ray-x/guihua.lua",
+        "nvim-tree/nvim-tree.lua"
+
     },
     {
-        "ray-x/go.nvim",
-        dependencies = { -- optional packages
-            "ray-x/guihua.lua",
-            "neovim/nvim-lspconfig",
-            "nvim-treesitter/nvim-treesitter",
-        },
-        config = function()
-            require("go").setup()
-        end,
-        event = { "CmdlineEnter" },
-        ft = { "go", 'gomod' },
-        build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
-    }
+        "nvim-tree/nvim-web-devicons"
+    },
+    {
+        "echasnovski/mini.icons"
+    },
+    {
+        "ray-x/guihua.lua",
+    },
+    -- {
+    --     "ray-x/go.nvim",
+    --     dependencies = { -- optional packages
+    --         "ray-x/guihua.lua",
+    --         "neovim/nvim-lspconfig",
+    --         "nvim-treesitter/nvim-treesitter",
+    --     },
+    --     config = function()
+    --         require("go").setup()
+    --     end,
+    --     event = { "CmdlineEnter" },
+    --     ft = { "go", 'gomod' },
+    --     build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
+    -- }
 
 }, {})
+
+require("nvim-tree").setup()
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -497,14 +515,14 @@ vim.cmd [[autocmd BufWritePre * lua vim.lsp.buf.format()]]
 --  the `settings` field of the server config. You must look up that documentation yourself.
 local servers = {
     -- clangd = {},
-    gopls = {
-        fillstruct = 'gopls',
-        dap_debug = true,
-        dap_debug_gui = true,
-        gopls = {
-            buildFlags = { '-tags=integration' },
-        }
-    },
+    -- gopls = {
+    --     fillstruct = 'gopls',
+    --     dap_debug = true,
+    --     dap_debug_gui = true,
+    --     gopls = {
+    --         buildFlags = { '-tags=integration' },
+    --     }
+    -- },
     -- pyright = {},
     -- rust_analyzer = {},
     -- tsserver = {},
@@ -534,15 +552,7 @@ mason_lspconfig.setup {
     ensure_installed = vim.tbl_keys(servers),
 }
 
-mason_lspconfig.setup_handlers {
-    function(server_name)
-        require('lspconfig')[server_name].setup {
-            capabilities = capabilities,
-            on_attach = on_attach,
-            settings = servers[server_name],
-        }
-    end,
-}
+mason_lspconfig.setup()
 
 -- nvim-cmp setup
 local cmp = require 'cmp'
