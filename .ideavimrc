@@ -1,0 +1,61 @@
+Plug 'preservim/nerdtree'
+
+""" Map leader to space ---------------------
+let mapleader=" "
+
+""" Plugins  --------------------------------
+set surround
+set multiple-cursors
+set commentary
+set argtextobj
+set easymotion
+set textobj-entire
+set ReplaceWithRegister
+
+""" Plugin settings -------------------------
+let g:argtextobj_pairs="[:],(:),<:>"
+
+""" Common settings -------------------------
+set showmode
+set so=5
+set incsearch
+set nu
+set relativenumber
+
+""" Idea specific settings ------------------
+set ideajoin
+set ideastatusicon=gray
+set idearefactormode=keep
+
+""" Mappings --------------------------------
+map <leader>f <Plug>(easymotion-s)
+map <leader>e <Plug>(easymotion-f)
+
+map <leader>d <Action>(Debug)
+map <leader>c <Action>(Stop)
+map <leader>z <Action>(ToggleDistractionFreeMode)
+
+"""map <leader>s <Action>(SelectInProjectView)
+map <leader>a <Action>(Annotate)
+map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
+map ]d <Action>(GotoNextError)
+map [d <Action>(GotoPreviousError)
+
+map <leader>b <Action>(ToggleLineBreakpoint)
+map <leader>fs <Action>(FileStructurePopup)
+map <leader>nf <Action>(NewFile)
+
+""" LSP Equivalent Mappings
+map <leader>gf <Action>(GotoFile)
+map <leader>gd <Action>(GotoDeclaration)
+map <leader>gI <Action>(GotoImplementation)
+map <leader>gD <Action (GotoTypeDeclaration)
+map <leader>gr <Action>(FindUsages)
+map <leader>rn <Action>(RenameElement)
+
+""" Fuzzier plugin
+map <Leader>sf <action>(com.mituuz.fuzzier.Fuzzier)
+""" map <Leader>gf <action>(com.mituuz.fuzzier.FuzzierVCS)
+""" map <Leader>mf <action>(com.mituuz.fuzzier.FuzzyMover)
+map <Leader>sg <action>(com.mituuz.fuzzier.FuzzyGrep)
+map <Leader>sg <action>(com.mituuz.fuzzier.FuzzyGrepCaseInsensitive)
