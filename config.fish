@@ -9,6 +9,8 @@ alias gc="git commit -m "
 alias gs="git status"
 
 alias oops=fuck
+alias less=moar
+alias pager=/usr/bin/less
 
 
 set FZF_CTRL_T_COMMAND "rg --files"
@@ -23,3 +25,6 @@ if not string match -q -- $PNPM_HOME $PATH
   set -gx PATH "$PNPM_HOME" $PATH
 end
 # pnpm end
+
+# zoxide
+zoxide init fish | source

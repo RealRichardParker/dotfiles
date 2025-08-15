@@ -41,11 +41,6 @@ P.S. You can delete this when you're done too. It's your config now :)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- disable netrw at the very start of your init.lua
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
-
-
 -- Install package manager
 --    https://github.com/folke/lazy.nvim
 --    `:help lazy.nvim.txt` for more info
@@ -244,10 +239,6 @@ require('lazy').setup({
         dependencies = { "mfussenegger/nvim-dap" },
     },
     {
-        "nvim-tree/nvim-tree.lua"
-
-    },
-    {
         "nvim-tree/nvim-web-devicons"
     },
     {
@@ -270,10 +261,8 @@ require('lazy').setup({
     --     ft = { "go", 'gomod' },
     --     build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
     -- }
-
+    { 'prichrd/netrw.nvim',     opts = {} },
 }, {})
-
-require("nvim-tree").setup()
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -283,6 +272,7 @@ vim.o.hlsearch = false
 
 -- Make line numbers default
 vim.wo.number = true
+vim.wo.rnu = true
 
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
@@ -391,7 +381,7 @@ vim.api.nvim_set_keymap(
 -- See `:help nvim-treesitter`
 require('nvim-treesitter.configs').setup {
     -- Add languages to be installed here that you want installed for treesitter
-    ensure_installed = { 'go', 'lua', 'python', 'vim' },
+    ensure_installed = { 'lua', 'python', 'vim', 'typescript', 'kotlin' },
 
     -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
     auto_install = false,
@@ -646,3 +636,5 @@ require('lualine').setup(
         },
     }
 )
+
+require("netrw").setup({})

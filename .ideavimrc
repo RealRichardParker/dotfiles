@@ -45,6 +45,8 @@ map <leader>b <Action>(ToggleLineBreakpoint)
 map <leader>fs <Action>(FileStructurePopup)
 map <leader>nf <Action>(NewFile)
 
+map <leader>fc <Action>(ReformatCode)
+
 """ LSP Equivalent Mappings
 map <leader>gf <Action>(GotoFile)
 map <leader>gd <Action>(GotoDeclaration)
